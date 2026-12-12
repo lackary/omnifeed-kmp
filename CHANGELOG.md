@@ -1,3 +1,10 @@
+## [0.13.14](https://github.com/lackary/omnifeed-kmp/compare/0.13.13...0.13.14) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update non-major updates (patch & minor) ([9b41a85](https://github.com/lackary/omnifeed-kmp/commit/9b41a854ef89c5b81a8e326a1fbf0522e57c38ea))
+
 ## [0.13.13](https://github.com/lackary/omnifeed-kmp/compare/0.13.12...0.13.13) (2026-11-16)
 
 
