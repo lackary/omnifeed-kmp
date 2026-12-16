@@ -4,8 +4,8 @@
 [![Release](https://img.shields.io/github/v/release/lackary/omnifeed-kmp?include_prereleases&label=latest)](https://github.com/lackary/omnifeed-kmp/releases)
 [![License](https://img.shields.io/github/license/lackary/omnifeed-kmp)](https://github.com/lackary/omnifeed-kmp/blob/main/LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Android%20|%20iOS%20|%20Desktop|%20Web-blue)
-![Kotlin](https://img.shields.io/badge/kotlin-2.3.0-purple?logo=kotlin)
-![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-v1.10.0-blue)
+![Kotlin](https://img.shields.io/badge/kotlin-2.5.0-purple?logo=kotlin)
+![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-v1.13.0-blue)
 
 > **A Modular, Production-Grade Kotlin Multiplatform SDK for Open APIs Integration.**
 > *Designed with Clean Architecture, MVI patterns, and strict separation of concerns.*
