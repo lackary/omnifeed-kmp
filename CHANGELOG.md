@@ -1,3 +1,10 @@
+## [0.13.15](https://github.com/lackary/omnifeed-kmp/compare/0.13.14...0.13.15) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update dependency org.jetbrains.kotlin-wrappers:kotlin-browser to v2026.12.2 ([1954787](https://github.com/lackary/omnifeed-kmp/commit/195478787e0d7c6b320893b21eaedfeba2188ac7))
+
 ## [0.13.14](https://github.com/lackary/omnifeed-kmp/compare/0.13.13...0.13.14) (2026-12-12)
 
 
