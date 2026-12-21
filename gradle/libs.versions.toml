@@ -65,7 +65,7 @@ logback = "1.6.10"
 #kopykat = "0.13.0"
 mapstruct = "1.6.3"
 
-buildkonfig = "0.24.1"
+buildkonfig = "0.25.0"
 #buildkonfigGradlePlugin = "latest_version"
 
 # test version
