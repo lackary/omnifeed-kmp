@@ -223,6 +223,35 @@ tasks.matching { it.name.contains("SwiftPM") || it.name.contains("Linkage") }.co
     finalizedBy(syncLinkedPackageTask)
 }
 
+// Prevent generateSyntheticLinkageSwiftPMImportProjectForEmbedAndSignLinkage from falling back
+// to build/kotlin/swiftImport (which collides with generateSyntheticLinkageSwiftPMImportProjectForCinteropsAndLdDump)
+// when invoked outside of Xcode, and only fail on non-idempotent changes during Xcode builds.
+val iosLinkedPackageDir = rootProject.layout.projectDirectory.dir("sampleApp/iosApp/KotlinMultiplatformLinkedPackage")
+val swiftPmLocksDir = rootProject.layout.projectDirectory.dir(".swiftpm-locks")
+val isXcodeInvocation = providers.environmentVariable("PROJECT_FILE_PATH").map { true }.orElse(false)
+
+tasks.matching { it.name == "generateSyntheticLinkageSwiftPMImportProjectForEmbedAndSignLinkage" }.configureEach {
+    @Suppress("UNCHECKED_CAST")
+    val rootDirProp = javaClass.getMethod("getSyntheticImportProjectRoot").invoke(this) as DirectoryProperty
+    rootDirProp.convention(iosLinkedPackageDir)
+
+    @Suppress("UNCHECKED_CAST")
+    val failProp = javaClass.getMethod("getFailOnNonIdempotentChanges").invoke(this) as Property<Boolean>
+    failProp.set(isXcodeInvocation)
+
+    val linkedPackageFile = iosLinkedPackageDir.asFile
+    val locksDirFile = swiftPmLocksDir.asFile
+    doFirst {
+        val linkedPath = linkedPackageFile.toPath()
+        if (Files.isSymbolicLink(linkedPath)) {
+            val target = linkedPath.parent.resolve(Files.readSymbolicLink(linkedPath)).normalize()
+            if (!Files.exists(linkedPath) || target.startsWith(locksDirFile.toPath().normalize())) {
+                Files.delete(linkedPath)
+            }
+        }
+    }
+}
+
 // Skip Kotlin/Native tests
 tasks.withType<KotlinNativeTest>().configureEach {
     if (project.hasProperty("skip.native.tests")) {
